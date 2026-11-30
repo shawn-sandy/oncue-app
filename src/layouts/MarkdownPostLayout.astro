@@ -4,6 +4,7 @@ import Youtube from '#components/astro/Youtube.astro'
 import Img from '#components/astro/Img.astro'
 import Toc from '#components/astro/Toc.astro'
 import PostHeader from '#components/astro/PostHeader.astro'
+import Header from '#components/astro/Header.astro'
 import { sanitizeImageUrl } from '#utils/security'
 import type { MarkdownHeading } from 'astro'
 export type Props = {
@@ -70,13 +71,21 @@ const contentRoute: ContentRoute[] = [
   }
 
   {
-    postHeader && (
+    postHeader ? (
       <PostHeader
         slot="header"
         title={frontmatter.title}
         description={frontmatter.description}
         pubDate={frontmatter.pubDate}
         author={frontmatter.author}
+      />
+    ) : (
+      // An empty `slot="header"` still counts as a provided slot and suppresses
+      // `Layout`'s fallback, so the shared header is rendered here explicitly.
+      <Header
+        slot="header"
+        headerTitle={frontmatter.title}
+        headerDescription={frontmatter.description}
       />
     )
   }
