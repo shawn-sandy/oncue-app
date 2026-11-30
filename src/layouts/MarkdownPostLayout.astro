@@ -81,11 +81,13 @@ const contentRoute: ContentRoute[] = [
       />
     ) : (
       // An empty `slot="header"` still counts as a provided slot and suppresses
-      // `Layout`'s fallback, so the shared header is rendered here explicitly.
+      // `Layout`'s fallback, so the shared header is rendered here explicitly,
+      // with the same description fallback `Layout` applies, so these pages
+      // look exactly as they did before posts got their own header.
       <Header
         slot="header"
         headerTitle={frontmatter.title}
-        headerDescription={frontmatter.description}
+        headerDescription={frontmatter.description || 'Sign in to your account'}
       />
     )
   }
