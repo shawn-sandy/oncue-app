@@ -3823,10 +3823,13 @@ article .expressive-code .copy button:hover {
   background-color: var(--island-bg);
   color: var(--island);
 }
-article .expressive-code pre > code {
-  padding-inline-end: 3.5rem;
+article .expressive-code .ec-line .code {
+  padding-inline-end: calc(var(--ec-codePadInl) + 2.5rem);
 }
-article .expressive-code .frame.is-terminal > .header {
+article .expressive-code .frame.is-terminal:not(.has-title) {
+  --button-spacing: 0.4rem;
+}
+article .expressive-code .frame.is-terminal:not(.has-title) > .header {
   block-size: 1px;
   clip-path: inset(50%);
   inline-size: 1px;

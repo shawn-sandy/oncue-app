@@ -5,10 +5,24 @@ import Img from '#components/astro/Img.astro'
 import Toc from '#components/astro/Toc.astro'
 import PostHeader from '#components/astro/PostHeader.astro'
 import { sanitizeImageUrl } from '#utils/security'
-const frontmatter = Astro.props.frontmatter
-// Opt-in: only blog posts take the redesigned header. Docs and content pages
-// share this layout and keep the shared `Header`.
-const postHeader = Astro.props.postHeader === true
+import type { MarkdownHeading } from 'astro'
+export type Props = {
+  /** The entry's frontmatter: a post, a content entry or a docs entry. */
+  frontmatter: {
+    title: string
+    description?: string
+    pubDate?: Date
+    author?: string
+    image?: { url: string; alt?: string; caption?: string }
+    youtube?: { id: string }
+    tags?: string[]
+  }
+  headings?: MarkdownHeading[]
+  /** Opt in to the redesigned post header. Docs and content pages leave it off and keep the shared `Header`. */
+  postHeader?: boolean
+}
+
+const { frontmatter, postHeader = false } = Astro.props
 
 const headings = Astro.props.headings
 const { slug } = Astro.params

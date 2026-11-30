@@ -143,18 +143,25 @@ article .expressive-code {
     }
   }
 
-  pre > code {
-    padding-inline-end: 3.5rem;
+  // The room goes on each line, not on the outer `code`, which Expressive Code
+  // sizes to the full block width: padding there made short snippets scroll.
+  .ec-line .code {
+    padding-inline-end: calc(var(--ec-codePadInl) + 2.5rem);
   }
 
   // An untitled terminal block gets an empty bar with three dots: chrome that
   // reports nothing. Keep it for screen readers ("Terminal window"), drop it
-  // from sight so the command sits alone on its ground.
-  .frame.is-terminal > .header {
-    block-size: 1px;
-    clip-path: inset(50%);
-    inline-size: 1px;
-    overflow: hidden;
-    position: absolute;
+  // from sight so the command sits alone on its ground. A titled terminal keeps
+  // its bar. The copy button's offset counted the bar, so it resets with it.
+  .frame.is-terminal:not(.has-title) {
+    --button-spacing: 0.4rem;
+
+    > .header {
+      block-size: 1px;
+      clip-path: inset(50%);
+      inline-size: 1px;
+      overflow: hidden;
+      position: absolute;
+    }
   }
 }
