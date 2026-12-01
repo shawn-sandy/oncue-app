@@ -17,6 +17,7 @@ pnpm-debug.log*
 .env
 .env.production
 .env.backup
+.env-saved
 .env*.local
 
 # macOS-specific files
